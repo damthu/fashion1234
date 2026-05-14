@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="최신 패션 쇼핑몰 - 트렌디한 의류 온라인 스토어"/>
+  <meta name="keywords" content="패션, 쇼핑몰, 의류, 온라인 쇼핑, 남성 여성 패션"/>
+  <title>ModaShop | 온라인 패션 스토어</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .modal-bg {
+      background: rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+    
+    <h1 class="text-2xl font-bold text-pink-500">ModaShop</h1>
+
+    <input type="text" placeholder="검색..." 
+      class="border rounded-full px-4 py-1 w-1/3"/>
+
+    <nav class="flex gap-6 text-gray-700 font-medium">
+      <a href="#">Home</a>
+      <a href="#">Best</a>
+      <a href="#">New</a>
+      <a href="#">Sale</a>
+    </nav>
+
+    <div class="flex gap-4 text-xl">
+      <span>🛒</span>
+      <span>👤</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative">
+  <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd49"
+       class="w-full h-[500px] object-cover"/>
+
+  <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-white">
+    <h2 class="text-4xl font-bold">2026 NEW COLLECTION</h2>
+    <p class="mt-2">최신 트렌드 패션을 만나보세요</p>
+    <button class="mt-4 bg-pink-500 px-6 py-2 rounded-full">Shop Now</button>
+  </div>
+</section>
+
+<!-- PRODUCT GRID -->
+<section class="max-w-7xl mx-auto py-12 px-4">
+  <h2 class="text-2xl font-bold mb-6">🔥 인기 상품</h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+    <!-- 16 PRODUCTS -->
+    <script>
+      const products = [
+        "오버핏 티셔츠","데님 청바지","후드 집업","러닝 스니커즈",
+        "미니 크로스백","여성 원피스","가죽 자켓","화이트 셔츠",
+        "와이드 팬츠","슬림 청바지","니트 스웨터","트렌치 코트",
+        "스포츠 반바지","베이직 맨투맨","캡 모자","패딩 자켓"
+      ];
+
+      const grid = document.currentScript.parentElement;
+
+      products.forEach((name, i) => {
+        const price = (Math.floor(Math.random()*80)+20)*1000;
+        const isSale = i % 3 === 0;
+        const isNew = i % 4 === 0;
+
+        const img = `https://source.unsplash.com/400x400/?fashion,clothes&sig=${i}`;
+
+        const card = `
+        <div class="bg-white rounded-xl shadow hover:shadow-lg transition p-3 relative">
+
+          ${isNew ? `<span class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>` : ""}
+          ${isSale ? `<span class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded">SALE</span>` : ""}
+
+          <img src="${img}" class="rounded-lg w-full h-48 object-cover"/>
+
+          <h3 class="mt-2 font-semibold">${name}</h3>
+          <p class="text-pink-500 font-bold">${price.toLocaleString()} KRW</p>
+
+          <button class="mt-2 w-full bg-black text-white py-1 rounded hover:bg-pink-500">
+            장바구니 추가
+          </button>
+        </div>`;
+        
+        grid.innerHTML += card;
+      });
+    </script>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER POPUP -->
+<div id="popup" class="hidden fixed inset-0 modal-bg flex justify-center items-center">
+  <div class="bg-white p-6 rounded-xl w-96 text-center">
+    <h2 class="text-xl font-bold">🎁 가입하고 10% 할인 받기</h2>
+    <p class="text-gray-500 mt-2">이메일을 입력하세요</p>
+
+    <input type="email" placeholder="이메일 입력"
+      class="border w-full mt-3 px-3 py-2 rounded"/>
+
+    <div class="flex gap-2 mt-4">
+      <button class="bg-pink-500 text-white w-full py-2 rounded">Join</button>
+      <button onclick="closePopup()" class="bg-gray-300 w-full py-2 rounded">No thanks</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white mt-12 p-8">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6">
+
+    <div>
+      <h3 class="font-bold text-lg">ModaShop</h3>
+      <p class="text-gray-400 mt-2">트렌디한 온라인 패션 스토어</p>
+    </div>
+
+    <div>
+      <h3 class="font-bold">고객센터</h3>
+      <p class="text-gray-400">support@modashop.com</p>
+      <p class="text-gray-400">+82 010-1234-5678</p>
+    </div>
+
+    <div>
+      <h3 class="font-bold">정책</h3>
+      <p class="text-gray-400">개인정보 처리방침</p>
+      <p class="text-gray-400">이용약관</p>
+    </div>
+
+  </div>
+
+  <p class="text-center text-gray-500 mt-6">© 2026 ModaShop. All rights reserved.</p>
+</footer>
+
+<!-- JS POPUP -->
+<script>
+  setTimeout(() => {
+    document.getElementById("popup").classList.remove("hidden");
+  }, 3000);
+
+  function closePopup() {
+    document.getElementById("popup").classList.add("hidden");
+  }
+</script>
+
+</body>
+</html>
